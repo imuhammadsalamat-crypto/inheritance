@@ -1,0 +1,18 @@
+class Security:
+    def validate(self): pass
+
+class StaffAuth(Security):
+    def validate(self): return "Staff PIN required."
+
+class AdminAuth(StaffAuth):
+    def validate(self): return f"{super().validate()} + Biometric Face ID required."
+
+class BankVault:
+    def __init__(self):
+        self.gatekeeper = AdminAuth()
+
+    def open_vault(self):
+        print(self.gatekeeper.validate())
+
+if __name__ == "__main__":
+    BankVault().open_vault()
